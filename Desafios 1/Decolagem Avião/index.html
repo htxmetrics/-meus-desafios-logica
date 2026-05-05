@@ -112,51 +112,68 @@
         <div id="resultado-logica">Aguardando dados...</div>
     </div>
 
-    <script>
-        const btn = document.getElementById('btnVerificar');
-        //Chamar váriavel campoTexto seguir padrão de da variavel btn usando objeto (resultado-logica)
+   <script>
+    const btn = document.getElementById('btnVerificar');
+    const campoTexto = document.getElementById('resultado-logica');
 
-        btn.addEventListener('click', () => {
-            // Entradas de dados
-            const combustivel = parseFloat(document.getElementById('combustivel').value);
-            //criar variável peso seguir padrão de da variavel combustivel
-             //criar variável vento seguir padrão de variavel combustivel
-            const flapsAjustados = document.getElementById('flaps').checked;
-            //criar Variável autorizacaoTorre vento seguir padrão de variavel flapsAjustados
+    btn.addEventListener('click', () => {
+        const combustivel = parseFloat(document.getElementById('combustivel').value);
+        const peso = parseFloat(document.getElementById('peso').value);
+        const vento = parseFloat(document.getElementById('vento').value);
+        const flapsAjustados = document.getElementById('flaps').checked;
+        const autorizacaoTorre = document.getElementById('torre').checked;
 
-            let mensagem = "";
-            let cor = "";
-            let decolagemOk = true;
+        let mensagem = "";
+        let cor = "";
+        let decolagemOk = true;
 
-            //"#3fb950"; // Verde
-            //"#f85149"; //Vermelho
-            //"#d29922"; // Amarelo
+        // --- LÓGICA DE SEGURANÇA ---
 
-            // --- LÓGICA DE SEGURANÇA (Regras de Negócio) ---
+        if (!autorizacaoTorre) {
+            mensagem = "🚫 DECOLAGEM ABORTADA: Aguardando liberação da Torre.";
+            decolagemOk = false;
+            cor = "#f85149";
 
-            //Exemplo lógico da váriavel
-            if (!autorizacaoTorre) {
-                mensagem = "DECOLAGEM ABORTADA: Aguardando liberação da Torre.";
-                decolagemOk = false;
-                cor = "#f85149"; // Rosa/Vermelho
-            } 
-            //Continue Aqui a lógica de bloqueio do voo......
+        } else if (isNaN(combustivel) || isNaN(peso) || isNaN(vento)) {
+            mensagem = "⚠️ ATENÇÃO: Preencha todos os campos numéricos.";
+            decolagemOk = false;
+            cor = "#d29922";
 
+        } else if (combustivel < 20) {
+            mensagem = "🚫 DECOLAGEM ABORTADA: Combustível insuficiente (mínimo 20%).";
+            decolagemOk = false;
+            cor = "#f85149";
 
+        } else if (peso > 80) {
+            mensagem = "🚫 DECOLAGEM ABORTADA: Peso acima do limite máximo de 80 toneladas.";
+            decolagemOk = false;
+            cor = "#f85149";
 
-           // --- RESULTADO FINAL ---
-            if (decolagemOk) {
-                //Coloque aqui o resultado final
-            } else {
-                //Saida padrão
-            }
-           
+        } else if (vento > 60) {
+            mensagem = "🚫 DECOLAGEM ABORTADA: Vento excessivo (máximo permitido: 60 km/h).";
+            decolagemOk = false;
+            cor = "#f85149";
 
-            campoTexto.innerText = mensagem;
-            campoTexto.style.color = cor;
-            //Chamar borderColor seguir padrão display.style.color = cor;
-        });
-    </script>
-    
+        } else if (!flapsAjustados) {
+            mensagem = "🚫 DECOLAGEM ABORTADA: Flaps não foram ajustados.";
+            decolagemOk = false;
+            cor = "#f85149";
+
+        } else if (combustivel < 40) {
+            mensagem = "⚠️ ATENÇÃO: Combustível baixo. Decolagem permitida, mas reabastecimento recomendado.";
+            cor = "#d29922";
+        }
+
+        // --- RESULTADO FINAL ---
+        if (decolagemOk) {
+            mensagem = mensagem || "✅ DECOLAGEM AUTORIZADA: Todos os sistemas operacionais!";
+            cor = combustivel < 40 ? "#d29922" : "#3fb950";
+        }
+
+        campoTexto.innerText = mensagem;
+        campoTexto.style.color = cor;
+        campoTexto.style.borderColor = cor;
+    });
+</script>
 </body>
 </html>
