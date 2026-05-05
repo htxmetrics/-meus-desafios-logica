@@ -96,44 +96,58 @@
     </div>
 
     <script>
-        // 1. Capturar o botão e o campo de saída (monitor)
-        const btn = document.getElementById('btnCheck');
-        // Chamar variável monitor seguindo o padrão da variável btn usando o objeto (resultado-logica) 
+    const btn = document.getElementById('btnCheck');
+    const monitor = document.getElementById('resultado-logica');
 
-        // 2. Evento de Clique
-        btn.addEventListener('click', () => {
-            
-            // 3. Capturar os valores dos inputs
-            const temp = parseFloat(document.getElementById('tempInput').value);
-            // Chamar variável pres (pressão) seguindo o padrão
-            // Chamar variável hastes seguindo o padrão
-            
-            // Capturar o valor do checkbox (booleano)
-            const manual = document.getElementById('manualSwitch').checked;
+    btn.addEventListener('click', () => {
 
-            let msg = "";
-            let cor = "";
+        const temp = parseFloat(document.getElementById('tempInput').value);
+        const pres = parseFloat(document.getElementById('presInput').value);
+        const hastes = parseFloat(document.getElementById('hastesInput').value);
+        const manual = document.getElementById('manualSwitch').checked;
 
-            // Cores para os alunos usarem:
-            // Estável: "#00ff00" (Verde)
-            // Alerta: "#ffff00" (Amarelo)
-            // Crítico: "#ff0000" (Vermelho)
+        let msg = "";
+        let cor = "";
 
-            // --- INÍCIO DA LÓGICA DE PRIORIDADE CRÍTICA ---
+        // --- LÓGICA DE PRIORIDADE CRÍTICA ---
 
-            // Validação de entrada: se não for número, dispara erro.
-            if (isNaN(temp) || isNaN(pres) || isNaN(hastes)) {
-                msg = "ERRO: SENSORES ILEGÍVEIS";
-                cor = "#ffff00";
-            } 
-            //Continue a lógica aqui....
+        if (isNaN(temp) || isNaN(pres) || isNaN(hastes)) {
+            msg = "⚠ ERRO: SENSORES ILEGÍVEIS";
+            cor = "#ffff00";
 
-            // 4. Exibir os resultados no monitor (DOM)
-            monitor.innerText = msg;
-            monitor.style.color = cor;
-            // Chamar borderColor seguir o padrão acima
-            
-        });
-    </script>
+        } else if (manual) {
+            msg = "🔴 INTERRUPÇÃO MANUAL ATIVADA: Reator desligado pelo operador.";
+            cor = "#ff0000";
+
+        } else if (temp > 1200) {
+            msg = "🔴 CRÍTICO: Temperatura do núcleo excede limite máximo. Fusão iminente!";
+            cor = "#ff0000";
+
+        } else if (pres > 150) {
+            msg = "🔴 CRÍTICO: Pressão interna fora de controle. Risco de ruptura do vaso!";
+            cor = "#ff0000";
+
+        } else if (hastes < 20) {
+            msg = "🔴 CRÍTICO: Hastes de resfriamento insuficientes. Superaquecimento em curso!";
+            cor = "#ff0000";
+
+        } else if (temp > 800 || pres > 100) {
+            msg = "⚠ ALERTA: Parâmetros elevados. Acionar sistema de refrigeração auxiliar.";
+            cor = "#ffff00";
+
+        } else if (hastes < 50) {
+            msg = "⚠ ALERTA: Hastes de resfriamento abaixo do recomendado. Monitorar núcleo.";
+            cor = "#ffff00";
+
+        } else {
+            msg = "✅ SISTEMA ESTÁVEL: Todos os parâmetros dentro da faixa operacional.";
+            cor = "#00ff00";
+        }
+
+        monitor.innerText = msg;
+        monitor.style.color = cor;
+        monitor.style.borderColor = cor;
+    });
+</script>
 </body>
 </html>
