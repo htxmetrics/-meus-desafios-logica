@@ -88,35 +88,43 @@
         <div id="resultado-logica">Aguardando telemetria...</div>
     </div>
 
-    <script>
-        const btn = document.getElementById('btnCalcular');
-        //Chamar váriavel display seguir padrão de da variavel btn
+   <script>
+    const btn = document.getElementById('btnCalcular');
+    const display = document.getElementById('resultado-logica');
 
-        //Liga o seu código HTML à ação do usuário
-        btn.addEventListener('click', () => {
-            const angulo = parseFloat(document.getElementById('anguloInput').value);
-            //Chamar váriavel escudo seguir padrão de da variavel angulo objeto (resultado-logica)
-            
-            let mensagem = "";
-            let cor = "";
-            // --- LÓGICA DE REENTRADA ---
+    btn.addEventListener('click', () => {
+        const angulo = parseFloat(document.getElementById('anguloInput').value);
+        const escudo = parseFloat(document.getElementById('escudoInput').value);
 
-            //"#3fb950"; // Verde
-            //"#f85149"; //Vermelho
-            //"#d29922"; // Amarelo
+        let mensagem = "";
+        let cor = "";
 
-            // Validação de entrada: se não for número, dispara erro.
-            if (isNaN(angulo) || isNaN(escudo)) {
-                mensagem = "❌ Insira os dados da telemetria!";
-                cor = "#f85149";
-            } 
-            //Segue Continuidade da Lógica....
+        // --- LÓGICA DE REENTRADA ---
 
-            display.innerText = mensagem;
-            display.style.color = cor;
-            //Chamar borderColor seguir padrão display.style.color = cor;
-        });
-    </script>
-    
+        if (isNaN(angulo) || isNaN(escudo)) {
+            mensagem = "❌ Insira os dados da telemetria!";
+            cor = "#f85149";
+
+        } else if (escudo < 50) {
+            mensagem = "💥 FALHA CRÍTICA: Escudo térmico comprometido. Reentrada impossível.";
+            cor = "#f85149";
+
+        } else if (angulo < 5) {
+            mensagem = "⚠️ PERIGO: Ângulo muito raso. A nave irá ricochetear na atmosfera.";
+            cor = "#f85149";
+
+        } else if (angulo > 35) {
+            mensagem = "🔥 PERIGO: Ângulo muito íngreme. Superaquecimento crítico na reentrada.";
+            cor = "#f85149";
+
+        } else if (escudo < 75 && angulo >= 5 && angulo <= 35) {
+            mensagem = "⚠️ ATENÇÃO: Escudo degradado. Reentrada possível, mas monitorar temperatura.";
+            cor = "#d29922";
+
+        } else if (angulo >= 5 && angulo <= 15) {
+            mensagem = "✅ REENTRADA SEGURA: Ângulo ideal para pouso suave. Todos os sistemas normais.";
+            cor = "#3fb950";
+
+        } else {
 </body>
 </html>
